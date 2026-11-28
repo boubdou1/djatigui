@@ -1,0 +1,11 @@
+{
+  "name": "djatigui",
+  "version": "1.0.0",
+  "description": "Djatigui — réservation de logements au Mali, paiement Orange Money / Moov Money / carte via CinetPay",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  }
+}

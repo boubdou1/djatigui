@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Djatigui – Réserver au Mali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, sûr, local — une appli qui sent l'hospitalité malienne
+   IDEA: le "jatigi", l'hôte qui accueille l'étranger ; l'appli se comporte comme un carnet d'accueil
+   PICTURE: chaque logement illustré : architecture soudano-sahélienne, fleuve, soleil
+   COLOUR and TYPE: indigo du bazin dominant, sable en champs, safran en accent ; Outfit + Inter
+   LAYOUT: appli mobile réelle : recherche, liste, fiche, paiement mobile money, barre d'onglets */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1130);--ink:light-dark(#14152b,#f2efe6);--mut:light-dark(#5d5f75,#a9abc6);--ind:#2b2f8f;--ind2:light-dark(#2b2f8f,#7f86ff);--sand:light-dark(#f6ead2,#1b1e4a);--line:light-dark(#e6e2d6,#2a2d63);--saf:#f5a400;--card:light-dark(#fff,#151842)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+.top{background:var(--ind);color:#fff;padding:18px 18px 22px}
+.brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px Outfit}
+.logo small{display:block;font:500 13px Inter;opacity:.8}
+.top h1{font-size:clamp(28px,7vw,40px);margin:18px 0 14px}
+.top h1 span{color:var(--saf)}
+.search{background:#fff;color:#14152b;border-radius:18px;padding:12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.search label{display:grid;font-size:13px;color:#5d5f75;font-weight:600;gap:2px;background:#f6ead2;border-radius:12px;padding:8px 10px}
+.search label.w{grid-column:1/-1}
+.search select,.search input{border:0;background:transparent;padding:4px 0;width:100%;color:#14152b}
+.btn{background:var(--saf);color:#14152b;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:700}
+.btn.full{grid-column:1/-1;width:100%}
+.btn.ind{background:var(--ind);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:600}
+.chip.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.sec{padding:10px 18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.list{display:grid;gap:16px;padding:6px 18px 18px}
+@media(min-width:620px){.list{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.pic{position:relative;aspect-ratio:16/10;background:var(--sand)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.fav{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.tag{position:absolute;left:10px;top:10px;background:rgba(20,21,43,.78);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.body{padding:12px 14px 14px}
+.body h3{font-size:19px}
+.price{font:700 18px Outfit;white-space:nowrap}
+.price small{font:400 13px Inter;color:var(--mut)}
+.am{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.am span{font-size:13px;background:var(--sand);border-radius:8px;padding:2px 8px}
+.filters{display:none;padding:4px 18px 8px;gap:10px}
+.filters.on{display:grid}
+.filters input[type=range]{width:100%;accent-color:var(--ind)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.empty{padding:40px 18px;text-align:center;color:var(--mut)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav button{flex:1;max-width:190px;border:0;background:none;min-height:62px;font-size:13px;font-weight:600;color:var(--mut);display:grid;place-items:center;gap:2px}
+.nav button.on{color:var(--ind2)}
+.nav svg{width:22px;height:22px}
+.sheet{position:fixed;inset:0;background:rgba(10,11,30,.55);display:none;z-index:9;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.pane{animation:none}}
+.pane .pic{aspect-ratio:16/9}
+.x{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;color:#14152b}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fld{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px;width:100%}
+.pay{display:grid;gap:8px;margin-top:8px}
+.pay label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+.pay input{accent-color:var(--ind);width:20px;height:20px}
+.dot{width:26px;height:26px;border-radius:8px;flex:none}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font:700 19px Outfit}
+.ok{text-align:center;padding:28px 20px}
+.code{font:800 30px Outfit;letter-spacing:.04em;color:var(--ind2);margin:10px 0}
+.res{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.res .pic{aspect-ratio:auto;min-height:100px}
+.res .b{padding:10px 10px 10px 0}
+.badge{display:inline-block;font-size:12px;font-weight:700;background:var(--saf);color:#14152b;border-radius:6px;padding:1px 8px}
+.note{font-size:13px;color:var(--mut);padding:0 18px 12px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;position:absolute;inset:0;scrollbar-width:none}
+.gal>div{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.gcount{position:absolute;right:10px;bottom:10px;background:rgba(20,21,43,.78);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#14152b;font-size:20px}
+.drop{display:grid;place-items:center;gap:4px;border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:var(--sand)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sand)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(20,21,43,.8);color:#fff}
+.thumbs .cov{position:absolute;left:4px;bottom:4px;font-size:11px;background:var(--saf);color:#14152b;border-radius:6px;padding:0 6px;font-weight:700}
+.err{color:#c0262d;font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="nav" id="nav"></nav>
+<div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
