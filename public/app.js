@@ -27,7 +27,7 @@ let KEY=store.get("djk",null);
 if(!KEY||!/^[A-Za-z0-9-]{20,80}$/.test(KEY)){KEY=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""))+"-"+Date.now().toString(36);store.set("djk",KEY)}
 
 async function api(path,opt={}){
-  const h={"X-Jatigi-Key":KEY};
+  const h={"X-Djatigui-key":KEY};
   if(opt.body!==undefined)h["Content-Type"]="application/json";
   if(opt.admin)h.Authorization="Bearer "+S.adminToken;
   let r;
