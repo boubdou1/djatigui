@@ -27,7 +27,7 @@ let KEY=store.get("djk",null);
 if(!KEY||!/^[A-Za-z0-9-]{20,80}$/.test(KEY)){KEY=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""))+"-"+Date.now().toString(36);store.set("djk",KEY)}
 
 async function api(path,opt={}){
-  const h={"X-Djatigui-Key":KEY};
+  const h={"X-Jatigi-Key":KEY};
   if(opt.body!==undefined)h["Content-Type"]="application/json";
   if(opt.admin)h.Authorization="Bearer "+S.adminToken;
   let r;
@@ -83,7 +83,7 @@ function card(l){
 const filtered=()=>D.filter(l=>(S.city==="Tous"||l.c===S.city)&&(S.type==="Tous"||l.t===S.type)&&l.p<=S.max&&S.am.every(k=>l.a.includes(k)));
 function explore(){
   const L=filtered();
-  return `<header class="top"><div class="brand"><div class="logo">${logo()}<div>Djatigui<small>Location de logements au Mali</small></div></div></div>
+  return `<header class="top"><div class="brand"><div class="logo">${logo()}<div>Jatigi<small>Location de logements au Mali</small></div></div></div>
   <h1>Trouve où dormir, de Kayes à <span>Tombouctou</span>.</h1>
   <form class="search" id="sf"><label class="w">Destination<select id="qc">${CITIES.map(c=>`<option ${c===S.q.c?"selected":""}>${c}</option>`).join("")}</select></label>
   <label>Arrivée<input type="date" id="qi" value="${S.q.in}" min="${T}"></label><label>Départ<input type="date" id="qo" value="${S.q.out}" min="${T}"></label>
@@ -196,7 +196,7 @@ function host(){
   const top=`<div class="sec" style="padding-top:20px"><button class="chip" data-tab="explore">← Retour à l'appli</button><h2 style="font-size:32px;margin-top:14px">Espace annonceur</h2>`;
   if(!S.host)return top+`<p class="mut">${esc(S.hostErr||"Chargement…")}</p></div>`;
   const pr=S.host.profile||{},ls=S.host.listings||[];
-  return top+`<p class="mut">Publie ton logement gratuitement. Chaque annonce est vérifiée par l'équipe Djatigui avant d'apparaître dans l'appli, en général sous 24 h.</p>
+  return top+`<p class="mut">Publie ton logement gratuitement. Chaque annonce est vérifiée par l'équipe Jatigi avant d'apparaître dans l'appli, en général sous 24 h.</p>
   <p class="mut" style="font-size:13px">Ton espace est lié à ce téléphone. Utilise toujours le même appareil pour gérer tes annonces.</p>
   ${ls.length?`<h3 style="font-size:20px;margin-top:18px">Mes annonces</h3>`+ls.map((x,i)=>hostCard(x,i)).join(""):""}
   <h3 style="font-size:20px;margin-top:22px">${ls.length?"Nouvelle annonce":"Déposer une annonce"}</h3>
@@ -257,7 +257,7 @@ function admin(){
   const top=`<div class="sec" style="padding-top:20px"><button class="chip" data-tab="explore">← Retour à l'appli</button><h2 style="font-size:32px;margin-top:14px">Modération</h2>`;
   if(!S.adminToken||!S.admin)return top+`<form id="af" class="box" style="display:grid;gap:10px"><label class="fld">Mot de passe administrateur<input id="at" type="password" required autocomplete="current-password"></label><button class="btn ind">Entrer</button><div class="err">${esc(S.adminErr)}</div></form></div>`;
   const A=S.admin,nt=k=>esc(S.notes[k]||"");
-  const stats=`<div class="grid2" style="margin:10px 0"><div class="box" style="margin:0"><div class="mut">Réservations payées</div><b style="font-size:22px">${A.stats.paid}</b></div><div class="box" style="margin:0"><div class="mut">Volume encaissé</div><b style="font-size:22px">${F(A.stats.volume)}</b><div class="mut">dont frais Djatigui ${F(A.stats.fees)}</div></div></div>`;
+  const stats=`<div class="grid2" style="margin:10px 0"><div class="box" style="margin:0"><div class="mut">Réservations payées</div><b style="font-size:22px">${A.stats.paid}</b></div><div class="box" style="margin:0"><div class="mut">Volume encaissé</div><b style="font-size:22px">${F(A.stats.volume)}</b><div class="mut">dont frais Jatigi ${F(A.stats.fees)}</div></div></div>`;
   const pend=A.pending.map(l=>{const L=clean(l);return `<div class="box"><div class="res" style="border:0;grid-template-columns:110px minmax(0,1fr)"><div class="pic">${okImg(l.photos&&l.photos[0])?`<img src="${l.photos[0]}" alt="">`:art(L)}</div><div class="b"><b>${esc(L.n)}</b><div class="mut">${esc(L.t)} · ${esc(L.q)}, ${esc(L.c)}</div><div class="price">${F(L.p)} <small>/ nuit</small></div><div class="mut">Par ${esc(l.host?l.host.name:"?")} (${esc(l.host?l.host.type:"")}) · ${l.host?`<a href="tel:+223${esc(l.host.phone)}">+223 ${esc(l.host.phone)}</a>`:""}</div></div></div>
     ${(l.photos||[]).length>1?`<div class="thumbs" style="margin-top:8px">${l.photos.filter(okImg).map(u=>`<div><img src="${u}" alt=""></div>`).join("")}</div>`:""}
     <p style="margin:8px 0">${esc(L.d)}</p><div class="am">${L.a.map(k=>`<span>${AM[k]}</span>`).join("")}</div>
