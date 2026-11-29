@@ -1,4 +1,4 @@
-# Djatigui — serveur avec paiement mobile money
+# Jatigi — serveur avec paiement mobile money
 
 Application de réservation de logements au Mali, avec paiement **Orange Money**, **Moov Money** et **carte bancaire** via CinetPay.
 
