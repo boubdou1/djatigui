@@ -84,7 +84,7 @@ const filtered=()=>D.filter(l=>(S.city==="Tous"||l.c===S.city)&&(S.type==="Tous"
 function explore(){
   const L=filtered();
   return `<header class="top"><div class="brand"><div class="logo">${logo()}<div>Jatigi<small>Location de logements au Mali</small></div></div></div>
-  <h1>Trouve où dormir, de Kayes à <span>Tombouctou</span>.</h1>
+  <h1>Trouve où dormir, de Kayes à <span>Kidal</span>.</h1>
   <form class="search" id="sf"><label class="w">Destination<select id="qc">${CITIES.map(c=>`<option ${c===S.q.c?"selected":""}>${c}</option>`).join("")}</select></label>
   <label>Arrivée<input type="date" id="qi" value="${S.q.in}" min="${T}"></label><label>Départ<input type="date" id="qo" value="${S.q.out}" min="${T}"></label>
   <label class="w">Voyageurs<select id="qg">${[1,2,3,4,5,6].map(n=>`<option ${n==S.q.g?"selected":""} value="${n}">${n} voyageur${n>1?"s":""}</option>`).join("")}</select></label>
