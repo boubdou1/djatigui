@@ -110,7 +110,7 @@ const newCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = ""
 const newId = () => "l" + crypto.randomBytes(8).toString("hex");
 const okJpeg = (v, max) => typeof v === "string" && v.length < max && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-const price = (p, n) => { const subtotal = p * n; const fee = Math.round((subtotal * CFG.feeRate) / 50) * 50; return { subtotal, fee, total: subtotal + fee }; };
+const price = (p, n) => { const subtotal = p * n; const fee = Math.round((subtotal * CFG.feeRate) / 50) * 50; return { subtotal, fee, total: subtotal }; };
 
 class HttpError extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
 const fail = (status, msg, extra) => { throw new HttpError(status, msg, extra); };
