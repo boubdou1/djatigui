@@ -147,9 +147,9 @@ async function open(id){
 }
 function sum(){
   const l=D.find(x=>x.id===$("sheet").dataset.id);if(!l||!$("sum"))return{n:0};
-  const n=nights($("bi").value,$("bo").value),sub=l.p*n,fee=Math.round(sub*.03/50)*50;
+  const n=nights($("bi").value,$("bo").value),sub=l.p*n,fee=0;
   const clash=n?nightsList($("bi").value,$("bo").value).filter(d=>S.detail&&S.detail.busy.includes(d)):[];
-  $("sum").innerHTML=n?`<div><span>${F(l.p)} × ${n} nuit${n>1?"s":""}</span><span>${F(sub)}</span></div><div><span>Frais de service (3 %)</span><span>${F(fee)}</span></div><div class="tot"><span>Total</span><span>${F(sub+fee)}</span></div>${clash.length?`<div class="err">Indisponible le ${clash.map(fmtD).join(", ")}</div>`:""}`:`<div class="mut">Choisis une date de départ après l'arrivée.</div>`;
+  $("sum").innerHTML=n?`<div><span>${F(l.p)} × ${n} nuit${n>1?"s":""}</span><span>${F(sub)}</span></div><div><span>Sans frais de réservation</span><span>${F(fee)}</span></div><div class="tot"><span>Total</span><span>${F(sub+fee)}</span></div>${clash.length?`<div class="err">Indisponible le ${clash.map(fmtD).join(", ")}</div>`:""}`:`<div class="mut">Choisis une date de départ après l'arrivée.</div>`;
   return {n,tot:sub+fee};
 }
 const nightsList=(a,b)=>{const o=[];for(let d=new Date(a);d<new Date(b);d=new Date(d.getTime()+864e5))o.push(iso(d));return o};
